@@ -248,6 +248,19 @@
 .calc-slow.on{opacity:1}
 @media (prefers-reduced-motion:reduce){.calc-orbit,.calc-steps li.act i{animation:none}}
 </style>
+<style id="jke-pdf-export">
+.rz-dl{margin-top:10px;padding:14px;border:1px solid var(--bd);border-radius:12px;background:#fff}
+.rz-dl-t{font-size:13.5px;font-weight:700;color:var(--t1)}
+.rz-dl-s{font-size:12px;color:var(--t3);margin-top:2px}
+.rz-dl-b{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.rz-dl-btn{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:11px 13px;border-radius:12px;border:1px solid var(--bd);background:#fff;color:var(--t1);font-family:var(--f);cursor:pointer}
+.rz-dl-btn b{font-size:13.5px;font-weight:700;line-height:1.3}
+.rz-dl-btn span{font-size:11.5px;font-weight:500;line-height:1.4;color:var(--t3)}
+.rz-dl-btn:hover{border-color:var(--bd2)}
+.rz-dl-btn.pri{background:var(--p);border-color:var(--p);color:#fff}
+.rz-dl-btn.pri span{color:rgba(255,255,255,.82)}
+@media (max-width:480px){.rz-dl-b{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <noscript>
@@ -7006,6 +7019,21 @@ body.route-login #auth-modal{overflow:visible}
         <a id="pdf-dl" href="#" target="_blank" rel="noopener">Download &darr;</a>
       </div>
 
+      <div class="rz-dl" id="r-dlpdf">
+        <div class="rz-dl-h">
+          <div class="rz-dl-t">Download as PDF</div>
+          <div class="rz-dl-s">Save this test for offline revision or print it</div>
+        </div>
+        <div class="rz-dl-b">
+          <button type="button" class="rz-dl-btn pri" onclick="RES.exportPdf('full')">
+            <b>Full attempt report</b><span>Questions, your answers, correct answers &amp; explanations</span>
+          </button>
+          <button type="button" class="rz-dl-btn" onclick="RES.exportPdf('paper')">
+            <b>Questions &amp; options only</b><span>Clean question paper with answer key at the end</span>
+          </button>
+        </div>
+      </div>
+
       <div class="rz-h" style="margin:26px 0 10px"><h3>Review</h3><span id="rv-cnt">0 Qs</span></div>
       <div class="hx-an" id="rz-an">
         <div class="rz-filter" id="rz-filter"></div>
@@ -10884,12 +10912,171 @@ function initTestPanel() {
     if (RES.allOpen) list.querySelectorAll("details.hx-ex").forEach(function (e) { e.open = true; });
   };
 
+
+  // ═══════════════════════════════════════
+  //  PDF EXPORT (print-ready report, "Save as PDF")
+  // ═══════════════════════════════════════
+  RES.pdfLogo = '<svg viewBox="0 0 657 147" width="150" height="34" role="img" aria-label="JKEdusphere"><defs><linearGradient id="pdfg" gradientUnits="userSpaceOnUse" x1="6" y1="0" x2="651" y2="0"><stop offset="0" stop-color="#1b235a"/><stop offset=".124" stop-color="#1b235a"/><stop offset=".248" stop-color="#1f2c61"/><stop offset=".434" stop-color="#1e3a72"/><stop offset=".496" stop-color="#1f417a"/><stop offset=".62" stop-color="#407eb8"/><stop offset=".682" stop-color="#61acdd"/><stop offset=".744" stop-color="#6cbce1"/><stop offset=".874" stop-color="#6cbde9"/><stop offset="1" stop-color="#6cbde9"/></linearGradient></defs><text x="6" y="86" textLength="645" lengthAdjust="spacing" font-size="106" font-weight="700" fill="url(#pdfg)" font-family="Lato,Carlito,Segoe UI,Roboto,Arial,sans-serif">JKEdusphere</text><text x="74" y="134" textLength="506" lengthAdjust="spacing" font-size="33.5" font-weight="400" fill="#8f8e8d" font-family="Lato,Carlito,Segoe UI,Roboto,Arial,sans-serif">Powered by Vision &amp; Knowledge</text></svg>';
+
+  RES.pdfCss = function () {
+    return '@page{size:A4;margin:16mm 14mm}' +
+      '*{box-sizing:border-box}' +
+      'html,body{margin:0;padding:0;background:#fff}' +
+      'body{font-family:"DM Sans","Segoe UI","Noto Sans","Noto Sans Devanagari","Noto Nastaliq Urdu",Roboto,Arial,sans-serif;color:#08102b;font-size:12.5px;line-height:1.6;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+      '.bar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;background:#08102b;color:#fff;font:500 12.5px Arial,sans-serif}' +
+      '.bar button{border:0;border-radius:8px;padding:8px 16px;background:#fff;color:#08102b;font:700 12.5px Arial,sans-serif;cursor:pointer}' +
+      '.page{max-width:760px;margin:0 auto;padding:22px 18px}' +
+      /* header */
+      '.hd{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;padding-bottom:12px;border-bottom:1px solid #e1e7ef;margin-bottom:14px}' +
+      '.hd svg{display:block;height:34px;width:auto}' +
+      '.hr{text-align:right;min-width:0}' +
+      '.ttl{font-size:15px;font-weight:700;line-height:1.35}' +
+      '.sub{font-size:11px;color:#718096;margin-top:1px}' +
+      /* summary */
+      '.sum{display:flex;flex-wrap:wrap;margin:0 0 18px;border-bottom:1px solid #e1e7ef;padding-bottom:14px}' +
+      '.sum div{flex:1 1 0;min-width:70px;padding:0 10px;border-left:1px solid #e1e7ef}' +
+      '.sum div:first-child{padding-left:0;border-left:0}' +
+      '.sum b{display:block;font-size:17px;font-weight:700;line-height:1.3}' +
+      '.sum span{font-size:10.5px;color:#718096;letter-spacing:.3px}' +
+      '.sum .g b{color:#0f766e}.sum .r b{color:#b91c1c}' +
+      /* question */
+      '.q{padding:12px 0;border-bottom:1px solid #eef1f6;break-inside:avoid;page-break-inside:avoid}' +
+      '.q.long{break-inside:auto;page-break-inside:auto}' +
+      '.qm{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:5px;font-size:11px;color:#718096}' +
+      '.qn{font-weight:700;color:#1a4a7a}' +
+      '.bd{font-size:11px;font-weight:700}.bd.c{color:#0f766e}.bd.w{color:#b91c1c}.bd.s{color:#718096}' +
+      '.qt{font-size:13px;margin-bottom:8px}' +
+      '.qimg{display:block;max-width:100%;max-height:230px;margin:6px 0 8px;object-fit:contain}' +
+      /* options */
+      '.op{display:flex;gap:10px;align-items:flex-start;padding:5px 10px;margin:3px 0;border-radius:6px}' +
+      '.ok{flex:none;width:20px;height:20px;border-radius:50%;border:1px solid #cbd5e0;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700;color:#4a5568}' +
+      '.ot{flex:1;min-width:0}.tg{flex:none;font-size:10px;font-weight:700;white-space:nowrap}' +
+      '.op.c{background:#e8f6f2}.op.c .ok{background:#0f766e;border-color:#0f766e;color:#fff}.op.c .tg{color:#0f766e}' +
+      '.op.w{background:#fdecec}.op.w .ok{background:#b91c1c;border-color:#b91c1c;color:#fff}.op.w .tg{color:#b91c1c}' +
+      /* explanation */
+      '.ex{margin-top:8px;padding:2px 0 2px 11px;border-left:2px solid #1a4a7a;font-size:12px;color:#2d3748}' +
+      '.ex>b{display:block;font-size:10.5px;letter-spacing:.5px;text-transform:uppercase;color:#1a4a7a;margin-bottom:1px}' +
+      /* answer key */
+      '.key{margin-top:22px;break-inside:avoid;page-break-inside:avoid}.key h3{font-size:13px;font-weight:700;margin:0 0 8px;color:#1a4a7a}' +
+      '.kg{display:grid;grid-template-columns:repeat(6,1fr);gap:4px 10px}.kg div{font-size:12px;color:#4a5568}.kg b{color:#08102b}' +
+      '.ft{margin-top:20px;padding-top:8px;border-top:1px solid #e1e7ef;font-size:10.5px;color:#a0aec0;text-align:center}' +
+      /* structured question content */
+      '.jke-qp{margin:0 0 7px;line-height:1.7}.jke-qp:last-child{margin-bottom:0}.jke-qprompt{margin-top:9px;font-weight:700}' +
+      '.jke-ql{list-style:none;margin:5px 0 8px;padding:0}.jke-ql li{display:flex;gap:9px;padding:4px 0;margin:2px 0}' +
+      '.jke-qm{flex:none;min-width:22px;font-weight:700;color:#1a4a7a}' +
+      '.jke-qkv{margin:5px 0;padding:3px 0 3px 11px;border-left:2px solid #cbd5e0}.jke-qk{display:block;font-size:10px;font-weight:700;text-transform:uppercase;color:#718096}' +
+      '.jke-qt{width:100%;border-collapse:collapse;margin:7px 0 9px;font-size:12px}.jke-qt th{padding:5px 9px;text-align:left;font-size:10.5px;color:#718096;border-bottom:1px solid #cbd5e0}.jke-qt td{padding:5px 9px;vertical-align:top;border-bottom:1px solid #eef1f6;width:50%}' +
+      '.jke-qcode{font-family:Consolas,monospace;padding:1px 5px;border-radius:4px;background:#eef1f6}' +
+      '.jke-qpre{margin:7px 0 9px;padding:9px 11px;border-radius:6px;background:#f4f6fa;color:#08102b;font-family:Consolas,monospace;font-size:11.5px;line-height:1.6;white-space:pre-wrap}' +
+      '.jke-blank{display:inline-block;min-width:50px;border-bottom:1.5px solid currentColor;margin:0 3px}' +
+      '@media print{.bar{display:none}.page{max-width:none;padding:0}}';
+  };
+
+  RES.pdfHtml = function (mode) {
+    var L = RES.last, o = L.o, qs = L.qs, rm = L.rm, td = L.td;
+    var full = mode === "full";
+    var now = new Date();
+    var dateStr = now.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+    var title = (td && td.testName) || "Test";
+    var body = "", key = "";
+
+    qs.forEach(function (q, i) {
+      var r = rm[q.id] || {};
+      var gv = String(r.given || "").trim().toUpperCase();
+      var ac = String(r.actual || q.correctAnswer || "").trim().toUpperCase();
+      var st = !gv ? "s" : gv === ac ? "c" : "w";
+      var opts = ["A", "B", "C", "D", "E"].map(function (k) {
+        var t = fmtOpt(q, k);
+        if (!String(t).replace(/<[^>]*>/g, "").trim() && k !== "A" && k !== "B" && k !== "C" && k !== "D") return "";
+        var cl = "", tg = "";
+        if (full) {
+          if (k === ac) { cl = " c"; tg = (k === gv ? "\u2713 Your answer \u00B7 Correct" : "\u2713 Correct answer"); }
+          else if (k === gv) { cl = " w"; tg = "\u2717 Your answer"; }
+        }
+        return '<div class="op' + cl + '"><div class="ok">' + k + '</div><div class="ot">' + t + '</div>' +
+          (tg ? '<div class="tg">' + tg + '</div>' : '') + '</div>';
+      }).join("");
+      var img = q.image ? '<img class="qimg" src="' + escHtml(q.image) + '" alt="">' : "";
+      var hasEx = full && (q.explanation || q.explanationHtml);
+      var ex = hasEx ? '<div class="ex"><b>Explanation</b>' + fmtEx(q) + '</div>' : "";
+      var meta = '<div class="qm"><span class="qn">Q' + (i + 1) + (q.unit ? " \u00B7 " + escHtml(q.unit) : "") + '</span>' +
+        (full ? '<span class="bd ' + st + '">' + (st === "c" ? "\u2713 Correct" : st === "w" ? "\u2717 Wrong" : "\u2014 Skipped") + '</span>' :
+          (Number(q.marks) ? '<span>' + rzNum(q.marks) + ' mark' + (Number(q.marks) === 1 ? "" : "s") + '</span>' : "")) + '</div>';
+      var longQ = hasEx && String(fmtEx(q)).length > 700;
+      body += '<div class="q' + (longQ ? " long" : "") + '">' + meta + '<div class="qt">' + fmtQ(q) + '</div>' + img + opts + ex + '</div>';
+      key += '<div><b>' + (i + 1) + '.</b> ' + (ac || "\u2014") + '</div>';
+    });
+
+    var sum;
+    if (full) {
+      sum = '<div class="sum">' +
+        '<div><b>' + rzNum(Math.max(0, o.score)) + ' / ' + rzNum(o.total) + '</b><span>Score</span></div>' +
+        '<div><b>' + (Number(o.pct) || 0).toFixed(1) + '%</b><span>Percentage</span></div>' +
+        '<div class="g"><b>' + o.correct + '</b><span>Correct</span></div>' +
+        '<div class="r"><b>' + o.wrong + '</b><span>Wrong</span></div>' +
+        '<div class="o"><b>' + o.skipped + '</b><span>Skipped</span></div>' +
+        '<div><b>' + fmt(o.tt) + '</b><span>Time</span></div>' +
+        (!o.practice && o.rank ? '<div><b>#' + o.rank + '</b><span>Rank</span></div>' : '') + '</div>';
+    } else {
+      sum = '<div class="sum"><div><b>' + qs.length + '</b><span>Questions</span></div>' +
+        (td && td.totalMarks ? '<div><b>' + rzNum(td.totalMarks) + '</b><span>Total marks</span></div>' : '') +
+        (td && td.durationMinutes ? '<div><b>' + escHtml(String(td.durationMinutes)) + '</b><span>Minutes</span></div>' : '') + '</div>';
+    }
+
+    var keyHtml = full ? "" : '<div class="key"><h3>Answer Key</h3><div class="kg">' + key + '</div></div>';
+    return '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
+      '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Lato:wght@400;700&display=swap"><title>' + escHtml(title) + (full ? " - Attempt Report" : " - Question Paper") + '</title><style>' + RES.pdfCss() + '</style></head><body>' +
+      '<div class="bar"><span>Choose \u201CSave as PDF\u201D in the print dialog</span><button type="button" onclick="window.print()">Save / Print PDF</button></div>' +
+      '<div class="page"><div class="hd">' + RES.pdfLogo + '<div class="hr"><div class="ttl">' + escHtml(title) + '</div>' +
+      '<div class="sub">' + (full ? "Attempt report" : "Question paper") + ' \u00B7 ' + dateStr + '</div></div></div>' +
+      sum + body + keyHtml +
+      '<div class="ft">jkedusphere.com \u00B7 t.me/JKEdusphere</div></div></body></html>';
+  };
+
+  RES.exportPdf = function (mode) {
+    if (!RES.last || !RES.last.qs || !RES.last.qs.length) { toast("Nothing to export yet", "err", 2500); return; }
+    var html;
+    try { html = RES.pdfHtml(mode); }
+    catch (e) { toast("Could not build the PDF. Please try again.", "err", 3000); return; }
+
+    function whenReady(win, done) {
+      var tries = 0;
+      (function check() {
+        var imgs = [].slice.call(win.document.images || []);
+        var pending = imgs.some(function (im) { return !im.complete; });
+        if (!pending || ++tries > 40) done(); else setTimeout(check, 100);
+      })();
+    }
+
+    // Preferred: a new tab (works best on mobile, shows a manual Save/Print button too)
+    var w = null;
+    try { w = window.open("", "_blank"); } catch (e) {}
+    if (w) {
+      w.document.open(); w.document.write(html); w.document.close();
+      setTimeout(function () { whenReady(w, function () { try { w.focus(); w.print(); } catch (e) {} }); }, 350);
+      return;
+    }
+    // Fallback if pop-ups are blocked: hidden iframe
+    var fr = document.createElement("iframe");
+    fr.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden";
+    document.body.appendChild(fr);
+    var d = fr.contentWindow.document;
+    d.open(); d.write(html); d.close();
+    setTimeout(function () {
+      whenReady(fr.contentWindow, function () {
+        try { fr.contentWindow.focus(); fr.contentWindow.print(); } catch (e) { toast("Please allow pop-ups to download the PDF", "err", 3500); }
+        setTimeout(function () { fr.remove(); }, 60000);
+      });
+    }, 350);
+  };
+
   // o: { practice, score, total, pct, pass, correct, wrong, skipped, tt, rank }
   function paintResult(o, qs, rm) {
     var td = ST.testData, att = o.correct + o.wrong;
     var acc = att ? o.correct / att * 100 : 0;
     var pct = Math.max(0, Math.min(100, o.pct || 0));
     var an = rzCompute(qs, rm, o.practice);
+    RES.last = { o: o, qs: qs, rm: rm, td: td };
 
     document.getElementById("r-hero").className = "rz-hero " + (o.practice ? "pr" : o.pass ? "ok" : "no");
     tx("r-testname", td.testName);
