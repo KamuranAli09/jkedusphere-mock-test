@@ -11030,16 +11030,19 @@ function initTestPanel() {
     var stuHtml = (stName || stMail)
       ? '<div class="stu">' + (stName ? '<b>' + escHtml(stName) + '</b>' : '') + (stName && stMail ? ' \u00B7 ' : '') + escHtml(stMail) + '</div>' : '';
     var wmHtml = "";
-    if (stName || stMail) {
+    (function () {
       var wx = function (v) { return String(v).replace(/&/g, "&amp;").replace(/</g, "&lt;"); };
-      var t1 = wx(stName || stMail), t2 = (stName && stMail) ? wx(stMail) : "";
+      var lines = [];
+      if (stName) lines.push('<text x="180" y="Y" font-size="17" font-weight="700">' + wx(stName) + '</text>');
+      if (stMail) lines.push('<text x="180" y="Y" font-size="14">' + wx(stMail) + '</text>');
+      lines.push('<text x="180" y="Y" font-size="15" font-weight="700" letter-spacing="0.5">jkedusphere.com</text>');
+      var y0 = 120 - (lines.length - 1) * 13;
+      var txt = lines.map(function (l, i) { return l.replace('y="Y"', 'y="' + (y0 + i * 26) + '"'); }).join("");
       wmHtml = '<svg class="wm" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">' +
         '<defs><pattern id="wmp" width="360" height="240" patternUnits="userSpaceOnUse">' +
-        '<g transform="rotate(-28 180 120)" fill="#08102b" fill-opacity="0.09" font-family="Arial,Helvetica,sans-serif" text-anchor="middle">' +
-        '<text x="180" y="112" font-size="17" font-weight="700">' + t1 + '</text>' +
-        (t2 ? '<text x="180" y="136" font-size="14">' + t2 + '</text>' : '') +
-        '</g></pattern></defs><rect width="100%" height="100%" fill="url(#wmp)"/></svg>';
-    }
+        '<g transform="rotate(-28 180 120)" fill="#08102b" fill-opacity="0.17" font-family="Arial,Helvetica,sans-serif" text-anchor="middle">' +
+        txt + '</g></pattern></defs><rect width="100%" height="100%" fill="url(#wmp)"/></svg>';
+    })();
     var keyHtml = full ? "" : '<div class="key"><h3>Answer Key</h3><div class="kg">' + key + '</div></div>';
     return '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">' +
       '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Lato:wght@400;700&display=swap"><title>' + escHtml(title) + (full ? " - Attempt Report" : " - Question Paper") + '</title><style>' + RES.pdfCss() + '</style></head><body>' + wmHtml +
