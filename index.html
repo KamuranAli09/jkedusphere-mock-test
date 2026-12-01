@@ -260,6 +260,7 @@
 .rz-dl-btn.pri{background:var(--p);border-color:var(--p);color:#fff}
 .rz-dl-btn.pri span{color:rgba(255,255,255,.82)}
 @media (max-width:480px){.rz-dl-b{grid-template-columns:1fr}}
+.rz-dl-b.one{grid-template-columns:1fr}.rz-dl-b.one .rz-dl-btn{align-items:center;justify-content:center;min-height:44px}
 </style>
 </head>
 <body>
@@ -7021,15 +7022,12 @@ body.route-login #auth-modal{overflow:visible}
 
       <div class="rz-dl" id="r-dlpdf">
         <div class="rz-dl-h">
-          <div class="rz-dl-t">Download as PDF</div>
-          <div class="rz-dl-s">Save this test for offline revision or print it</div>
+          <div class="rz-dl-t">Download question paper (PDF)</div>
+          <div class="rz-dl-s">All questions with options, and the answer key at the end</div>
         </div>
-        <div class="rz-dl-b">
-          <button type="button" class="rz-dl-btn pri" onclick="RES.exportPdf('full')">
-            <b>Full attempt report</b><span>Questions, your answers, correct answers &amp; explanations</span>
-          </button>
-          <button type="button" class="rz-dl-btn" onclick="RES.exportPdf('paper')">
-            <b>Questions &amp; options only</b><span>Clean question paper with answer key at the end</span>
+        <div class="rz-dl-b one">
+          <button type="button" class="rz-dl-btn pri" onclick="RES.exportPdf('paper')">
+            <b>Download PDF &darr;</b>
           </button>
         </div>
       </div>
