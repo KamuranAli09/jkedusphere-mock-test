@@ -13,8 +13,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="icon" type="image/png" href="/fevicon.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="apple-touch-icon" href="/fevicon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta name="theme-color" content="#482dff">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="JKEdusphere">
   <title>JKEdusphere – Free JKSSB, JKPSI, JKPSC &amp; UPSC Mock Tests</title>
   <meta name="description" content="Free &amp; premium JKSSB, JKPSI Telecom, JKPSC KAS &amp; UPSC mock tests with detailed analysis, live ranks and notes for J&amp;K aspirants.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
@@ -13141,6 +13145,84 @@ if (stored && Array.isArray(stored.data) && stored.data.length && Date.now() - s
   })();
 </script>
  
+<style id="jke-a2hs-css">
+#jke-a2hs{position:fixed;left:0;right:0;bottom:0;z-index:9990;display:none;padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px));pointer-events:none;font-family:var(--f,"DM Sans",Arial,sans-serif)}
+#jke-a2hs.show{display:block}
+#jke-a2hs .a2-card{pointer-events:auto;max-width:520px;margin:0 auto;background:#fff;border:1px solid #e1e7ef;border-radius:16px;box-shadow:0 10px 34px rgba(8,16,43,.22);padding:14px;animation:a2up .35s cubic-bezier(.2,.7,.2,1) both}
+@keyframes a2up{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+#jke-a2hs .a2-row{display:flex;align-items:center;gap:12px}
+#jke-a2hs .a2-ico{flex:none;width:46px;height:46px;border-radius:11px;background:#fff;border:1px solid #e1e7ef;overflow:hidden}#jke-a2hs .a2-ico svg{display:block;width:100%;height:100%}
+#jke-a2hs .a2-tx{flex:1;min-width:0}
+#jke-a2hs .a2-tx b{display:block;font-size:14.5px;line-height:1.3;color:#08102b}
+#jke-a2hs .a2-tx span{display:block;font-size:12.5px;line-height:1.4;color:#4a5568;margin-top:2px}
+#jke-a2hs .a2-x{flex:none;align-self:flex-start;border:0;background:none;color:#718096;font-size:22px;line-height:1;padding:2px 4px;cursor:pointer}
+#jke-a2hs .a2-btns{display:flex;gap:8px;margin-top:12px}
+#jke-a2hs .a2-btn{flex:1;height:44px;border-radius:12px;border:1px solid #e1e7ef;background:#fff;color:#08102b;font:600 14px var(--f,"DM Sans",Arial,sans-serif);cursor:pointer}
+#jke-a2hs .a2-btn.pri{background:#1a4a7a;border-color:#1a4a7a;color:#fff}
+#jke-a2hs .a2-steps{margin-top:10px;padding:10px 12px;border-radius:10px;background:#f4f6fa;font-size:13px;line-height:1.7;color:#2d3748}
+#jke-a2hs .a2-steps svg{vertical-align:-4px;margin:0 2px}
+@media (hover:hover) and (pointer:fine){#jke-a2hs{display:none !important}}
+@media (prefers-reduced-motion:reduce){#jke-a2hs .a2-card{animation:none}}
+</style>
+<script id="jke-a2hs-js">
+(function () {
+  // Registers the (no-cache) service worker so Chrome treats the site as installable
+  try { if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); }); } catch (e) {}
+
+  var KEY = "jke_a2hs_until", deferred = null, el = null, born = Date.now(), done = false;
+  var ua = navigator.userAgent || "";
+  var isTouch = window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches; // phones & tablets only
+  var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var inApp = /FBAN|FBAV|Instagram|Snapchat|Line\/|MicroMessenger|Telegram/i.test(ua);
+  function standalone() {
+    return (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  }
+  function snoozed() { try { return Date.now() < Number(localStorage.getItem(KEY) || 0); } catch (e) { return false; } }
+  function snooze(days) { try { localStorage.setItem(KEY, String(Date.now() + days * 864e5)); } catch (e) {} }
+  function testOn() { var t = document.getElementById("test-pg"); return !!(t && t.classList.contains("on")); }
+
+  if (!isTouch || standalone()) return;
+
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; });
+  window.addEventListener("appinstalled", function () { done = true; snooze(3650); hide(); });
+
+  function build() {
+    el = document.createElement("div");
+    el.id = "jke-a2hs";
+    el.setAttribute("role", "dialog");
+    el.setAttribute("aria-label", "Add JKEdusphere to your home screen");
+    var share = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a4a7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+    el.innerHTML =
+      '<div class="a2-card"><div class="a2-row"><div class="a2-ico"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="a2g" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="92" y2="0"><stop offset="0" stop-color="#1b235a"/><stop offset=".3" stop-color="#1e3a72"/><stop offset=".55" stop-color="#407eb8"/><stop offset=".8" stop-color="#6cbce1"/><stop offset="1" stop-color="#6cbde9"/></linearGradient></defs><text x="8" y="62" font-size="34.6" font-weight="700" font-family="Lato,Carlito,Segoe UI,Roboto,Arial,sans-serif" fill="url(#a2g)">JKEdu</text></svg></div>' +
+      '<div class="a2-tx"><b>Add JKEdusphere to your home screen</b><span>Open mock tests in one tap, just like an app.</span></div>' +
+      '<button type="button" class="a2-x" aria-label="Close">\u00D7</button></div>' +
+      (isIOS
+        ? '<div class="a2-steps">1. Tap the Share button ' + share + ' in your browser<br>2. Choose <b>\u201CAdd to Home Screen\u201D</b></div><div class="a2-btns"><button type="button" class="a2-btn pri a2-no">Got it</button></div>'
+        : '<div class="a2-btns"><button type="button" class="a2-btn a2-no">Not now</button><button type="button" class="a2-btn pri a2-go">Add to home screen</button></div>');
+    document.body.appendChild(el);
+    el.querySelector(".a2-x").onclick = el.querySelector(".a2-no").onclick = function () { snooze(7); hide(); done = true; };
+    var go = el.querySelector(".a2-go");
+    if (go) go.onclick = function () {
+      if (!deferred) { hide(); return; }
+      try {
+        deferred.prompt();
+        deferred.userChoice.then(function (c) { snooze(c && c.outcome === "accepted" ? 3650 : 7); }).catch(function () {});
+      } catch (e) {}
+      deferred = null; hide(); done = true;
+    };
+  }
+  function hide() { if (el) el.classList.remove("show"); }
+
+  // Show it a few seconds in, never during a test, and only when the browser can actually install
+  setInterval(function () {
+    if (done || standalone() || snoozed()) { hide(); return; }
+    var can = isIOS ? !inApp : !!deferred;
+    if (!can || Date.now() - born < 7000 || testOn()) { hide(); return; }
+    if (!el) build();
+    el.classList.add("show");
+  }, 2000);
+})();
+</script>
 <script src="/footer.js"></script>
 </body>
 </html>
