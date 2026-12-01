@@ -13169,7 +13169,7 @@ if (stored && Array.isArray(stored.data) && stored.data.length && Date.now() - s
   // Registers the (no-cache) service worker so Chrome treats the site as installable
   try { if ("serviceWorker" in navigator) window.addEventListener("load", function () { navigator.serviceWorker.register("/sw.js").catch(function () {}); }); } catch (e) {}
 
-  var KEY = "jke_a2hs_until", deferred = null, el = null, born = Date.now(), done = false;
+  var KEY = "jke_a2hs_until", deferred = null, el = null, born = Date.now(), done = false, manual = false;
   var ua = navigator.userAgent || "";
   var isTouch = window.matchMedia && window.matchMedia("(hover: none) and (pointer: coarse)").matches; // phones & tablets only
   var isIOS = /iPad|iPhone|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
@@ -13181,26 +13181,56 @@ if (stored && Array.isArray(stored.data) && stored.data.length && Date.now() - s
   function snooze(days) { try { localStorage.setItem(KEY, String(Date.now() + days * 864e5)); } catch (e) {} }
   function testOn() { var t = document.getElementById("test-pg"); return !!(t && t.classList.contains("on")); }
 
+  // Used by the footer link ("Add to Home Screen"): shown only on phones/tablets that haven't installed it yet
+  window.JKE_A2HS = {
+    eligible: function () { return !!isTouch && !standalone(); },
+    open: function () { openManual(); }
+  };
   if (!isTouch || standalone()) return;
 
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; });
   window.addEventListener("appinstalled", function () { done = true; snooze(3650); hide(); });
 
-  function build() {
+  var SHARE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a4a7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
+  var LOGO = '<div class="a2-ico"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="a2g" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="92" y2="0">' +
+    '<stop offset="0" stop-color="#1b235a"/><stop offset=".3" stop-color="#1e3a72"/><stop offset=".55" stop-color="#407eb8"/><stop offset=".8" stop-color="#6cbce1"/><stop offset="1" stop-color="#6cbde9"/></linearGradient></defs>' +
+    '<text x="8" y="62" font-size="34.6" font-weight="700" font-family="Lato,Carlito,Segoe UI,Roboto,Arial,sans-serif" fill="url(#a2g)">JKEdu</text></svg></div>';
+
+  // mode: "prompt" (Android button) | "ios" (share steps) | "android" (menu steps, when Chrome gave no install event)
+  function cardHtml(mode) {
+    var body, btns;
+    if (mode === "ios") {
+      body = (inApp ? 'Open this page in <b>Safari</b> first, then:<br>' : '') +
+        '1. Tap the Share button ' + SHARE + ' in your browser<br>2. Choose <b>\u201CAdd to Home Screen\u201D</b>';
+      btns = '<div class="a2-btns"><button type="button" class="a2-btn pri a2-no">Got it</button></div>';
+    } else if (mode === "android") {
+      body = (inApp ? 'Open this page in <b>Chrome</b> first, then:<br>' : '') +
+        '1. Tap the <b>\u22EE</b> menu at the top of your browser<br>2. Choose <b>\u201CInstall app\u201D</b> or <b>\u201CAdd to Home screen\u201D</b>';
+      btns = '<div class="a2-btns"><button type="button" class="a2-btn pri a2-no">Got it</button></div>';
+    } else {
+      body = null;
+      btns = '<div class="a2-btns"><button type="button" class="a2-btn a2-no">Not now</button><button type="button" class="a2-btn pri a2-go">Add to home screen</button></div>';
+    }
+    return '<div class="a2-card"><div class="a2-row">' + LOGO +
+      '<div class="a2-tx"><b>Add JKEdusphere to your home screen</b><span>Open mock tests in one tap, just like an app.</span></div>' +
+      '<button type="button" class="a2-x" aria-label="Close">\u00D7</button></div>' +
+      (body ? '<div class="a2-steps">' + body + '</div>' : '') + btns + '</div>';
+  }
+
+  function ensureEl() {
+    if (el) return;
     el = document.createElement("div");
     el.id = "jke-a2hs";
     el.setAttribute("role", "dialog");
     el.setAttribute("aria-label", "Add JKEdusphere to your home screen");
-    var share = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1a4a7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>';
-    el.innerHTML =
-      '<div class="a2-card"><div class="a2-row"><div class="a2-ico"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="a2g" gradientUnits="userSpaceOnUse" x1="8" y1="0" x2="92" y2="0"><stop offset="0" stop-color="#1b235a"/><stop offset=".3" stop-color="#1e3a72"/><stop offset=".55" stop-color="#407eb8"/><stop offset=".8" stop-color="#6cbce1"/><stop offset="1" stop-color="#6cbde9"/></linearGradient></defs><text x="8" y="62" font-size="34.6" font-weight="700" font-family="Lato,Carlito,Segoe UI,Roboto,Arial,sans-serif" fill="url(#a2g)">JKEdu</text></svg></div>' +
-      '<div class="a2-tx"><b>Add JKEdusphere to your home screen</b><span>Open mock tests in one tap, just like an app.</span></div>' +
-      '<button type="button" class="a2-x" aria-label="Close">\u00D7</button></div>' +
-      (isIOS
-        ? '<div class="a2-steps">1. Tap the Share button ' + share + ' in your browser<br>2. Choose <b>\u201CAdd to Home Screen\u201D</b></div><div class="a2-btns"><button type="button" class="a2-btn pri a2-no">Got it</button></div>'
-        : '<div class="a2-btns"><button type="button" class="a2-btn a2-no">Not now</button><button type="button" class="a2-btn pri a2-go">Add to home screen</button></div>');
     document.body.appendChild(el);
-    el.querySelector(".a2-x").onclick = el.querySelector(".a2-no").onclick = function () { snooze(7); hide(); done = true; };
+  }
+  function render(mode) {
+    ensureEl();
+    el.innerHTML = cardHtml(mode);
+    el.setAttribute("data-mode", mode);
+    var close = function () { if (!manual) { snooze(7); done = true; } manual = false; hide(); };
+    el.querySelector(".a2-x").onclick = el.querySelector(".a2-no").onclick = close;
     var go = el.querySelector(".a2-go");
     if (go) go.onclick = function () {
       if (!deferred) { hide(); return; }
@@ -13213,12 +13243,30 @@ if (stored && Array.isArray(stored.data) && stored.data.length && Date.now() - s
   }
   function hide() { if (el) el.classList.remove("show"); }
 
-  // Show it a few seconds in, never during a test, and only when the browser can actually install
+  // Footer link: install straight away when the browser allows it, otherwise show the steps
+  function openManual() {
+    if (standalone()) return;
+    if (deferred) {
+      try {
+        deferred.prompt();
+        deferred.userChoice.then(function (c) { snooze(c && c.outcome === "accepted" ? 3650 : 7); }).catch(function () {});
+      } catch (e) {}
+      deferred = null; done = true; hide();
+      return;
+    }
+    manual = true;
+    render(isIOS ? "ios" : "android");
+    el.classList.add("show");
+  }
+
+  // Automatic popup: a few seconds in, never during a test, and only when the browser can actually install
   setInterval(function () {
+    if (manual) return;
     if (done || standalone() || snoozed()) { hide(); return; }
     var can = isIOS ? !inApp : !!deferred;
     if (!can || Date.now() - born < 7000 || testOn()) { hide(); return; }
-    if (!el) build();
+    var m = isIOS ? "ios" : "prompt";
+    if (!el || el.getAttribute("data-mode") !== m) render(m);
     el.classList.add("show");
   }, 2000);
 })();
