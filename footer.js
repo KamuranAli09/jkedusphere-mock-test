@@ -38,6 +38,8 @@
           { t: "Check Your Score", href: P.ak, nav: "ak" },
           { t: "Study Notes", href: P.notes },
           { t: "MCQs", href: P.home, mcq: true },
+          // install: shown only on phones/tablets where the app isn't installed yet (needs the install script on the page)
+          { t: "Add to Home Screen", href: "#", install: true },
         ],
       },
       {
@@ -100,13 +102,24 @@
     var a = '<a href="' + esc(l.href) + '"';
     if (l.nav) a += ' data-jnav="' + esc(l.nav) + '"';
     if (l.mcq) a += ' data-jmcq="1"';
+    if (l.install) a += ' data-jinstall="1"';
     if (l.ext) a += ' target="_blank" rel="noopener"';
     if (l.mail) a += ' class="jke-ft-mail"';
     return a + ">" + esc(l.t) + "</a>";
   }
 
+  // The install link only appears on phones/tablets that haven't installed the app yet
+  function canInstall() {
+    try {
+      return !!(window.JKE_A2HS && window.JKE_A2HS.eligible && window.JKE_A2HS.eligible());
+    } catch (e) {
+      return false;
+    }
+  }
+
   function build() {
     var c = CONFIG;
+    var showInstall = canInstall();
     var soc = c.socials
       .map(function (s) {
         return '<a href="' + esc(s.href) + '" target="_blank" rel="noopener" aria-label="' + esc(s.label) + '" title="' + esc(s.label) + '">' + (ICONS[s.icon] || ICONS.web) + "</a>";
@@ -114,7 +127,10 @@
       .join("");
     var cols = c.columns
       .map(function (col) {
-        return '<nav class="jke-ft-col' + (col.wide ? " wide" : "") + '" aria-label="' + esc(col.title) + '"><h4>' + esc(col.title) + "</h4>" + col.links.map(link).join("") + "</nav>";
+        var links = col.links.filter(function (l) {
+          return !l.install || showInstall;
+        });
+        return '<nav class="jke-ft-col' + (col.wide ? " wide" : "") + '" aria-label="' + esc(col.title) + '"><h4>' + esc(col.title) + "</h4>" + links.map(link).join("") + "</nav>";
       })
       .join("");
     return (
@@ -127,6 +143,11 @@
   function onClick(e) {
     var a = e.target.closest && e.target.closest(".jke-ft a");
     if (!a) return;
+    if (a.getAttribute("data-jinstall")) {
+      e.preventDefault();
+      if (window.JKE_A2HS && typeof window.JKE_A2HS.open === "function") window.JKE_A2HS.open();
+      return;
+    }
     var nav = a.getAttribute("data-jnav");
     if (nav && typeof window.goNav === "function") {
       e.preventDefault();
