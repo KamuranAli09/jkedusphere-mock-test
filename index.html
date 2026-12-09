@@ -225,6 +225,104 @@
   .rz-btn.pri{grid-column:1/-1}
 }
 </style>
+<style id="jke-result-v3">
+/* ── Result screen v3: logo-navy buttons, lighter review list, 2-column desktop ── */
+#result-pg{--p:#1b235a;--p2:#141a45;--p3:#0e1337;--pl:rgba(27,35,90,.07);--pm:rgba(27,35,90,.16);--sky:#6cbde9}
+#result-pg .wrap.rz{max-width:720px;padding:14px 14px 96px}
+#result-pg .rz-top{margin-bottom:12px}
+#result-pg .rz-kicker{font-size:14px;font-weight:700;color:var(--t1)}
+#result-pg .rz-mode{background:#fff}
+
+/* hero */
+#result-pg .rz-hero{padding:18px;gap:18px;border-radius:16px}
+#result-pg .rz-ring{width:96px;height:96px}
+#result-pg .rz-ring-v b{font:800 18px/1 var(--f);letter-spacing:-.3px;font-variant-numeric:tabular-nums}
+#result-pg .rz-ring-v small{font-size:9.5px;margin-top:3px}
+#result-pg .rz-score b{font:800 36px/1 var(--f);letter-spacing:-1px;font-variant-numeric:tabular-nums}
+#result-pg .rz-score span{font-size:14px}
+#result-pg .rz-chips{margin-top:10px}
+#result-pg .rz-chip{background:#fff}
+#result-pg .rz-mix{height:6px;margin-top:12px}
+#result-pg .rz-stats{margin-top:10px;border-radius:14px}
+#result-pg .rz-stats>div{padding:12px 4px}
+#result-pg .rz-stats b{font:700 19px/1 var(--f);font-variant-numeric:tabular-nums}
+#result-pg .rz-note{margin-top:10px}
+
+/* buttons: logo navy */
+#result-pg .rz-actions{margin-top:14px;grid-template-columns:1fr 1fr}
+#result-pg .rz-btn{height:44px;border-radius:12px;transition:background .15s,border-color .15s,transform .1s}
+#result-pg .rz-btn:hover{border-color:var(--p)}
+#result-pg .rz-btn.pri{grid-column:1/-1;background:var(--p);border-color:var(--p);color:#fff}
+#result-pg .rz-btn.pri:hover{background:var(--p2);border-color:var(--p2)}
+#result-pg .rz-btn.nxt{background:#fff;border-color:var(--pm)}
+#result-pg .rz-btn.nxt .nx-l{color:var(--p)}
+#result-pg .rz-actions:has(#r-share-btn[style*="none"]) .rz-btn:not(.pri):not(.nxt){grid-column:1/-1}
+#result-pg .rz-btn:active,#result-pg .rz-dl-btn:active{transform:scale(.985)}
+#result-pg .rz-btn:focus-visible,#result-pg .rz-dl-btn:focus-visible,#result-pg .hx-chip:focus-visible,#result-pg .rz-pdf a:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+#result-pg .rz-pdf{margin-top:8px;padding:10px 12px;border-radius:12px}
+#result-pg .rz-pdf-t{font-size:13px;overflow-wrap:anywhere}
+#result-pg .rz-pdf a{padding:7px 12px;border-radius:10px;background:var(--p);color:#fff;font-size:12.5px;white-space:nowrap}
+#result-pg .rz-pdf a:hover{background:var(--p2)}
+#result-pg .rz-dl{margin-top:8px;padding:10px 12px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+#result-pg .rz-dl-h{min-width:0}
+#result-pg .rz-dl-b,#result-pg .rz-dl-b.one{display:block;margin:0;flex:none}
+#result-pg .rz-dl-btn,#result-pg .rz-dl-b.one .rz-dl-btn{min-height:0;padding:7px 12px;border-radius:10px;align-items:center}
+#result-pg .rz-dl-btn.pri:hover{background:var(--p2);border-color:var(--p2)}
+#result-pg .rz-dl-btn b{font-size:12.5px;white-space:nowrap}
+#result-pg .rz-dl-s{font-size:11.5px}
+
+/* review section */
+#result-pg .rz-h{margin:18px 2px 8px !important}
+#result-pg .rz-h h3{font-size:15px}
+#result-pg .hx-an{padding:0;border:0;background:none;border-radius:0;margin-bottom:10px}
+#result-pg .rz-filter{gap:6px}
+#result-pg .hx-chip{padding:6px 12px;font-size:12px}
+#result-pg .hx-chip:hover{border-color:var(--p);color:var(--p)}
+#result-pg .hx-chip.on:hover{color:#fff}
+#result-pg .rz-filter{row-gap:2px}
+#result-pg .rz-fx{font-size:12px;padding:4px 2px}
+#result-pg #r-subj-card{margin-top:10px;background:#fff;border:1px solid var(--bd);border-radius:12px;padding:0 12px}
+#result-pg .hx-sjh{margin-top:0;padding:11px 0;border-top:0}
+#result-pg #r-subj{padding-bottom:8px}
+
+/* review list: one flat panel, always open */
+#rv-list{background:#fff;border:1px solid var(--bd);border-radius:14px;overflow:hidden}
+#rv-list .hx-q{background:none;border:0;border-top:1px solid var(--bd);border-radius:0;margin:0;padding:14px 14px 12px}
+#rv-list .hx-q:first-child{border-top:0}
+#rv-list .hx-qh{gap:8px;font-size:12px}
+#rv-list .hx-qt{margin-top:6px;font-size:14px;line-height:1.55}
+#rv-list .hx-qt p{margin:0}
+#rv-list .hx-os{margin-top:8px;gap:0}
+#rv-list .hx-o{padding:5px 6px;font-size:13.5px;line-height:1.45;gap:9px}
+#rv-list .hx-o i{width:20px;height:20px;font-size:10.5px}
+#rv-list .hx-ex{margin-top:8px;padding-top:8px}
+#rv-list .hx-ex summary{color:var(--p);pointer-events:none;cursor:default}
+#rv-list .hx-ex summary::after{content:none}
+#rv-list .hx-ex div{margin-top:4px;font-size:13px;line-height:1.65}
+#rv-list .hx-empty{padding:24px 10px}
+@media (max-width:480px){
+  #result-pg .wrap.rz{padding:12px 12px 96px}
+  #result-pg .rz-hero{padding:18px 14px 14px;gap:14px}
+  #result-pg .rz-ring{width:84px;height:84px}
+  #result-pg .rz-ring-v b{font-size:16px}
+  #result-pg .rz-score b{font-size:32px}
+}
+@media (min-width:960px){
+  #result-pg .wrap.rz{max-width:1120px;padding:22px 28px 80px;display:grid;grid-template-columns:372px minmax(0,1fr);column-gap:24px;align-items:start}
+  #result-pg .rz-top{grid-column:1/-1}
+  #result-pg .rz-side{position:sticky;top:calc(var(--nav) + 16px);max-height:calc(100vh - var(--nav) - 32px);overflow-y:auto;overscroll-behavior:contain;padding:2px;margin:-2px;scrollbar-width:thin}
+  #result-pg .rz-main{min-width:0}
+  #result-pg .rz-h{margin-top:2px !important}
+  #result-pg .rz-hero{flex-direction:column;text-align:center;gap:14px;padding:24px 20px 20px}
+  #result-pg .rz-ring{width:128px;height:128px}
+  #result-pg .rz-ring-v b{font-size:22px}
+  #result-pg .rz-hero-main{width:100%}
+  #result-pg .rz-score{justify-content:center}
+  #result-pg .rz-chips{justify-content:center}
+  #result-pg .rz-score b{font-size:40px}
+}
+@media (prefers-reduced-motion:reduce){#result-pg *{transition:none !important}}
+</style>
 <style id="jke-calc">
 /* Score-calculating screen */
 #home-pg .calc{max-width:420px;margin:6vh auto 0;padding:30px 24px 22px;text-align:center;border:1px solid var(--bd);border-radius:20px;background:#fff}
@@ -6984,6 +7082,7 @@ body.route-login #auth-modal{overflow:visible}
         <div class="rz-mode" id="r-mode">Exam mode</div>
       </div>
 
+      <div class="rz-side">
       <section class="rz-hero" id="r-hero">
         <div class="rz-ring">
           <svg viewBox="0 0 36 36"><circle class="rz-ring-bg" cx="18" cy="18" r="15.9155"/><circle class="rz-ring-fg" id="r-ring" cx="18" cy="18" r="15.9155" stroke-dasharray="0 100"/></svg>
@@ -7036,6 +7135,9 @@ body.route-login #auth-modal{overflow:visible}
         </div>
       </div>
 
+      </div><!-- /rz-side -->
+
+      <div class="rz-main">
       <div class="rz-h" style="margin:26px 0 10px"><h3>Review</h3><span id="rv-cnt">0 Qs</span></div>
       <div class="hx-an" id="rz-an">
         <div class="rz-filter" id="rz-filter"></div>
@@ -7045,6 +7147,7 @@ body.route-login #auth-modal{overflow:visible}
         </div>
       </div>
       <div id="rv-list"></div>
+      </div><!-- /rz-main -->
     </div>
   </div>
 
@@ -10897,7 +11000,6 @@ function initTestPanel() {
       return '<button type="button" class="hx-chip' + (RES.st === x[0] ? " on" : "") + '" onclick="RES.setStatus(\'' + x[0] + '\')">' + x[1] + " " + cnt[x[0]] + "</button>";
     }).join("");
     if (RES.unit) f += '<button type="button" class="hx-chip u" onclick="RES.clearUnit()">' + escHtml(RES.unit) + " \u2715</button>";
-    f += '<button type="button" class="rz-fx" onclick="RES.toggleAll()">' + (RES.allOpen ? "Collapse all" : "Expand all") + "</button>";
     document.getElementById("rz-filter").innerHTML = f;
     return cnt;
   };
@@ -10911,7 +11013,7 @@ function initTestPanel() {
     tx("rv-cnt", out.length === cnt.all ? cnt.all + " Qs" : out.length + " of " + cnt.all + " Qs");
     var list = document.getElementById("rv-list");
     list.innerHTML = out.length ? out.join("") : '<div class="hx-empty">No questions here.</div>';
-    if (RES.allOpen) list.querySelectorAll("details.hx-ex").forEach(function (e) { e.open = true; });
+    list.querySelectorAll("details.hx-ex").forEach(function (e) { e.open = true; });
   };
 
 
@@ -11131,7 +11233,7 @@ function initTestPanel() {
     ring.setAttribute("stroke-dasharray", "0 100");
     setTimeout(function () { ring.setAttribute("stroke-dasharray", pct.toFixed(1) + " " + (100 - pct).toFixed(1)); }, 60);
 
-    RES.subj = an.list; RES.unit = ""; RES.st = "all"; RES.allOpen = false; RES.subjOpen = false;
+    RES.subj = an.list; RES.unit = ""; RES.st = "all"; RES.allOpen = true; RES.subjOpen = false;
     RES.items = qs.map(function (q, i) { return RES.card(q, i, rm[q.id] || {}); });
     RES.paintSubjects();
     RES.paintReview();
