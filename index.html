@@ -323,6 +323,65 @@
 }
 @media (prefers-reduced-motion:reduce){#result-pg *{transition:none !important}}
 </style>
+<style id="jke-lb-v2">
+/* ── Leaderboard v2: logo-navy, phone-friendly tables, "you" highlight ── */
+#lb-pg{--p:#1b235a;--p2:#141a45;--p3:#0e1337;--pl:rgba(27,35,90,.07);--pm:rgba(27,35,90,.16)}
+#lb-pg .lb-header{padding:14px 0 10px;margin-bottom:12px}
+#lb-pg .lb-header h2{font-size:22px}
+#lb-pg .lb-exam-tabs{margin-bottom:10px}
+#lb-pg .lb-test-tabs{display:block;padding:0;border:0;margin:0 0 12px}
+#lb-pg .lb-test-select-wrap{margin:0;padding:0;border:0;max-width:none}
+#lb-pg .lb-test-dd-trigger{width:100%}
+#lb-pg #lb-pack-wrap>p{font-size:12px !important;line-height:1.55;margin-bottom:10px !important}
+#lb-pg .lb-search{margin-bottom:12px}
+#lb-pg .lb-search button{background:var(--p)}
+#lb-pg .lb-search button:hover{background:var(--p2)}
+#lb-pg .lb-search input:focus,#lb-pg .lb-test-dd-trigger:hover,#lb-pg .lb-test-dd-trigger.open{border-color:var(--p)}
+
+/* top 3 */
+#lb-pg .lb-podium{gap:8px;margin-bottom:12px}
+#lb-pg .pod{padding:12px 6px;box-shadow:none;border-radius:14px}
+#lb-pg .pod-1{background:var(--s1bg)}
+#lb-pg .pod-medal{font-size:22px;margin-bottom:4px}
+#lb-pg .pod-name{white-space:normal;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-height:30px}
+
+/* your rank */
+#lb-pg .lb-my-rank{background:#fff;border:1px solid var(--pm);box-shadow:none;border-radius:14px;padding:12px 14px}
+#lb-pg .lb-mr-lbl{font-size:10px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:var(--t3);margin-bottom:2px}
+#lb-pg .lb-mr-name{color:var(--t1)}
+#lb-pg .lb-mr-det{color:var(--t3)}
+#lb-pg .lb-mr-badge{background:var(--p);color:#fff;font-size:16px;padding:5px 14px}
+
+/* tables */
+#lb-pg .lb-tbl-wrap{box-shadow:none;border-radius:14px}
+#lb-pg .lb-tbl thead th{padding:9px 12px;text-align:left}
+#lb-pg .lb-tbl thead th:first-child{width:56px;text-align:center}
+#lb-pg .lb-tbl td{padding:10px 12px}
+#lb-pg #lb-tbl th:nth-child(n+3),#lb-pg #lb-tbl td:nth-child(n+3){text-align:right}
+#lb-pg #lb-pack-tbl th:nth-child(3),#lb-pg #lb-pack-tbl td:nth-child(3){text-align:center}
+#lb-pg #lb-pack-tbl th:nth-child(n+4),#lb-pg #lb-pack-tbl td:nth-child(n+4){text-align:right}
+#lb-pg .lb-tbl tbody tr.me{background:var(--pl)}
+#lb-pg .lb-tbl tbody tr.me td:first-child .lb-rank{color:var(--p)}
+#lb-pg .lb-you{margin-left:6px;font-size:9.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;padding:2px 7px;border-radius:99px;background:var(--p);color:#fff;vertical-align:1px}
+#lb-pg .lb-tc{display:none}
+#lb-pg .lb-tbl thead th{white-space:nowrap}
+#lb-pg .lb-note{padding:10px 12px}
+
+@media (max-width:600px){
+  #lb-pg .lb-email{display:none}
+  #lb-pg #lb-pack-tbl{min-width:0}
+  #lb-pg #lb-pack-tbl th:nth-child(5),#lb-pg #lb-pack-tbl td:nth-child(5){display:none}
+  #lb-pg .lb-tc{display:block;font-size:11px;color:var(--t4);margin-top:1px}
+  #lb-pg .lb-tbl thead th,#lb-pg .lb-tbl td{padding-left:8px;padding-right:8px}
+  #lb-pg .lb-tbl thead th:first-child{width:44px}
+  #lb-pg .lb-name{font-size:13.5px}
+  #lb-pg .lb-time{font-size:12px}
+}
+#lb-pg .pod-rank{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;margin-bottom:6px;border-radius:50%;background:var(--s3bg);font:700 12px var(--m);color:var(--t2)}
+#lb-pg .pod-1{border-color:var(--p)}
+#lb-pg .pod-1 .pod-rank{background:var(--p);color:#fff}
+#lb-pg .lb-tbl tbody tr:nth-child(-n+3) .lb-rank{color:var(--t1)}
+</style>
 <style id="jke-calc">
 /* Score-calculating screen */
 #home-pg .calc{max-width:420px;margin:6vh auto 0;padding:30px 24px 22px;text-align:center;border:1px solid var(--bd);border-radius:20px;background:#fff}
@@ -7233,7 +7292,7 @@ body.route-login #auth-modal{overflow:visible}
   <div class="page" id="lb-pg">
     <div class="wrap-lg">
       <div class="lb-header">
-        <h2>🏆 Leaderboard</h2>
+        <h2>Leaderboard</h2>
         <p>Top performers across all mock tests</p>
       </div>
       <div class="lb-exam-tabs" id="lb-exam-tabs"></div>
@@ -12302,7 +12361,6 @@ function initTestPanel() {
             '" onclick="LB.switchExam(\'' +
             g +
             "')\">" +
-            (ex.icon ? ex.icon + " " : "") +
             ex.name +
             "</div>"
           );
@@ -12327,8 +12385,8 @@ function initTestPanel() {
     if (PACKS[examId]) {
       vt.style.display = "grid";
       vt.innerHTML =
-        '<button type="button" class="lb-view-btn' + (LB.view === "test" ? " on" : "") + '" data-view="test" onclick="LB.switchView(\'test\')">📝 By Test</button>' +
-        '<button type="button" class="lb-view-btn' + (LB.view === "pack" ? " on" : "") + '" data-view="pack" onclick="LB.switchView(\'pack\')">🏆 Overall Pack Ranking</button>';
+        '<button type="button" class="lb-view-btn' + (LB.view === "test" ? " on" : "") + '" data-view="test" onclick="LB.switchView(\'test\')">By Test</button>' +
+        '<button type="button" class="lb-view-btn' + (LB.view === "pack" ? " on" : "") + '" data-view="pack" onclick="LB.switchView(\'pack\')">Overall Pack Ranking</button>';
     } else {
       vt.style.display = "none";
       vt.innerHTML = "";
@@ -12392,11 +12450,12 @@ function initTestPanel() {
           var ratingCls =
             r.rating >= 10 ? "lb-rating-10" : r.rating >= 7 ? "lb-rating-hi" : r.rating >= 4 ? "lb-rating-mid" : "lb-rating-lo";
           return (
-            '<tr><td style="text-align:center"><span class="lb-rank">' +
+            '<tr' + (LB.isMe(r) ? ' class="me"' : "") + '><td style="text-align:center"><span class="lb-rank">' +
             r.rank +
             "</span></td>" +
             '<td><div class="lb-name">' +
             jkeEsc(r.name) +
+            (LB.isMe(r) ? '<span class="lb-you">You</span>' : "") +
             '</div><div class="lb-email">' +
             jkeEsc(r.email) +
             "</div></td>" +
@@ -12409,7 +12468,7 @@ function initTestPanel() {
             r.totalScore +
             '</div><div class="lb-pct">' +
             r.percentage.toFixed(1) +
-            "% avg</div></td>" +
+            '% avg<span class="lb-tc">' + r.testsAttempted + ' tests</span></div></td>' +
             '<td><div class="lb-time">' +
             r.testsAttempted +
             "</div></td></tr>"
@@ -12530,9 +12589,7 @@ function initTestPanel() {
                 '<div class="pod' +
                 (i === 0 ? " pod-1" : "") +
                 '">' +
-                '<span class="pod-medal">' +
-                medals[i] +
-                "</span>" +
+                '<span class="pod-rank">' + (i + 1) + "</span>" +
                 '<div class="pod-name">' +
                 jkeEsc(r.name) +
                 "</div>" +
@@ -12553,14 +12610,15 @@ function initTestPanel() {
         .map(function (r, i) {
           var rc =
             i < 3
-              ? '<span class="lb-trophy">' + medals[i] + "</span>"
+              ? '<span class="lb-rank">' + r.rank + "</span>"
               : '<span class="lb-rank">' + r.rank + "</span>";
           return (
-            '<tr><td style="text-align:center">' +
+            '<tr' + (LB.isMe(r) ? ' class="me"' : "") + '><td style="text-align:center">' +
             rc +
             "</td>" +
             '<td><div class="lb-name">' +
             jkeEsc(r.name) +
+            (LB.isMe(r) ? '<span class="lb-you">You</span>' : "") +
             '</div><div class="lb-email">' +
             jkeEsc(r.email) +
             "</div></td>" +
@@ -12576,11 +12634,20 @@ function initTestPanel() {
         })
         .join("");
       document.getElementById("lb-tbl").style.display = "table";
+      var _sb = document.querySelector(".lb-search");
+      if (_sb) _sb.style.display = ST.user ? "none" : "flex";
       if (ST.user) {
         document.getElementById("lb-ei").value = ST.user.email;
         LB.find();
       }
     });
+  };
+  LB.isMe = function (r) {
+    if (!ST.user || !ST.user.email || !r) return false;
+    var em = String(ST.user.email).toLowerCase(), re = String(r.email || "").toLowerCase();
+    if (re === em) return true;
+    return (r.name || "").trim().toLowerCase() === String(ST.user.name || "").trim().toLowerCase() &&
+      re.charAt(0) === em.charAt(0) && re.indexOf(em.split("@")[1] || "~") >= 0;
   };
   LB.find = function () {
     var email = document.getElementById("lb-ei").value.trim().toLowerCase();
@@ -12599,7 +12666,7 @@ function initTestPanel() {
     if (found) {
       wrap.innerHTML =
         '<div class="lb-my-rank">' +
-        '<div><div class="lb-mr-name">' +
+        '<div><div class="lb-mr-lbl">Your rank</div><div class="lb-mr-name">' +
         jkeEsc(found.name) +
         "</div>" +
         '<div class="lb-mr-det">Score: ' +
@@ -12615,7 +12682,7 @@ function initTestPanel() {
         "</div>";
     } else {
       wrap.innerHTML =
-        '<div class="al err" style="display:block;margin-bottom:10px">No rank found for this email on this test yet. Take the test to get ranked!</div>';
+        '<div class="al err" style="display:block;margin-bottom:10px">You are not in the top 50 for this test yet. Attempt it, or improve your score, to appear here.</div>';
     }
   };
   LB.refresh = function () {
