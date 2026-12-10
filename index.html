@@ -340,15 +340,18 @@
   #result-pg .rz-side{min-width:0}
   #result-pg .rz-main{min-width:0}
   #result-pg .rz-h{margin-top:2px !important}
-  #result-pg .rz-hero{flex-direction:column;text-align:center;gap:14px;padding:24px 20px 20px}
-  #result-pg .rz-ring{width:128px;height:128px}
+  #result-pg .rz-hero{flex-direction:column;text-align:center;gap:10px;padding:18px 20px 16px}
+  #result-pg .rz-ring{width:108px;height:108px}
   #result-pg .rz-ring-v b{font-size:22px}
   #result-pg .rz-hero-main{width:100%}
   #result-pg .rz-score{justify-content:center}
   #result-pg .rz-chips{justify-content:center}
-  #result-pg .rz-score b{font-size:40px}
+  #result-pg .rz-score b{font-size:36px}
 }
-@media (min-width:960px) and (min-height:900px){#result-pg .rz-side{position:sticky;top:calc(var(--nav) + 16px)}}
+@media (min-width:960px){
+  #result-pg .rz-side{position:sticky;top:calc(var(--nav) + 16px);max-height:calc(100vh - var(--nav) - 32px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-ms-overflow-style:none}
+  #result-pg .rz-side::-webkit-scrollbar{width:0;height:0;display:none}
+}
 @media (prefers-reduced-motion:reduce){#result-pg *{transition:none !important}}
 </style>
 <style id="jke-lb-v2">
