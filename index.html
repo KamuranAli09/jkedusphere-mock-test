@@ -311,6 +311,18 @@
 #result-pg .hx-sj-n{white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
 #result-pg .hx-sj-t{align-items:flex-start}
 
+/* icon action row with hover title */
+#result-pg .rz-actions{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+#result-pg .rz-btn.nxt{width:100%}
+#result-pg .rz-icons{display:flex;gap:10px;flex-wrap:wrap}
+#result-pg .rz-ic{position:relative;flex:none;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:1px solid var(--bd2);border-radius:12px;background:#fff;color:var(--p);cursor:pointer;transition:background .15s,border-color .15s}
+#result-pg .rz-ic svg{width:21px;height:21px;display:block}
+#result-pg .rz-ic:hover{background:var(--pl);border-color:var(--p)}
+#result-pg .rz-ic:active{transform:scale(.97)}
+#result-pg .rz-ic:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+#result-pg .rz-ic::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;padding:5px 9px;border-radius:7px;background:var(--p);color:#fff;font:600 12px/1.2 var(--f);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s;z-index:5}
+#result-pg .rz-ic:hover::after,#result-pg .rz-ic:focus-visible::after{opacity:1;visibility:visible}
+
 /* download-paper widget: title + plain icon button */
 #result-pg .rz-dl-btn,#result-pg .rz-dl-btn.pri,#result-pg .rz-dl-b.one .rz-dl-btn{background:transparent;border:0;color:var(--p);width:44px;height:44px;min-height:44px;padding:0;border-radius:10px}
 #result-pg .rz-dl-btn.pri:hover{background:var(--pl);border:0}
@@ -7211,9 +7223,12 @@ body.route-login #auth-modal{overflow:visible}
 
       <div class="rz-actions">
         <button class="rz-btn nxt" id="r-next-btn" type="button" onclick="JKE.nextTest()"></button>
-        <button class="rz-btn pri" onclick="JKE.retake()">Retake</button>
-        <button class="rz-btn" onclick="JKE.goHome()">All tests</button>
-        <button class="rz-btn" id="r-share-btn" onclick="JKE.shareScore()">Share</button>
+        <div class="rz-icons">
+          <button type="button" class="rz-ic" data-tip="Retake" aria-label="Retake test" onclick="JKE.retake()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+          <button type="button" class="rz-ic" data-tip="Download PDF" aria-label="Download question paper as PDF" onclick="RES.exportPdf('paper')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></button>
+          <button type="button" class="rz-ic" data-tip="All tests" aria-label="All tests" onclick="JKE.goHome()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg></button>
+          <button type="button" class="rz-ic" id="r-share-btn" data-tip="Share" aria-label="Share score" onclick="JKE.shareScore()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4"/><path d="m15.4 6.5-6.8 4"/></svg></button>
+        </div>
       </div>
 
       <div id="r-pdf" class="rz-pdf">
@@ -7224,16 +7239,6 @@ body.route-login #auth-modal{overflow:visible}
         <a id="pdf-dl" href="#" target="_blank" rel="noopener">Download &darr;</a>
       </div>
 
-      <div class="rz-dl" id="r-dlpdf">
-        <div class="rz-dl-h">
-          <div class="rz-dl-t">Download question paper (PDF)</div>
-        </div>
-        <div class="rz-dl-b one">
-          <button type="button" class="rz-dl-btn pri" onclick="RES.exportPdf('paper')" aria-label="Download question paper as PDF" title="Download PDF">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>
-          </button>
-        </div>
-      </div>
 
       </div><!-- /rz-side -->
 
