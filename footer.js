@@ -61,12 +61,23 @@
             ext: true,
           },
           { t: "Privacy Policy", href: "https://www.jkedusphere.online/p/privacy-policy.html" },
+          { t: "Refund Policy", href: "#", refund: true },
           { t: EM.info, href: "mailto:" + EM.info, mail: true },
           { t: EM.support, href: "mailto:" + EM.support, mail: true },
         ],
       },
     ],
     madeIn: "Made with care in Jammu & Kashmir",
+  };
+
+  // Refund policy text. Edit here; the popup updates on every page.
+  var REFUND = {
+    title: "Refund Policy",
+    paras: [
+      "We give refunds only for payments made by mistake or by a payment error. For example, if you were charged an amount that does not match the listed price of any product, we will refund it.",
+      "We do not give refunds for any other reason, including products bought at the correct listed price.",
+      "To ask for a refund, email " + EM.support + " with your Payment ID.",
+    ],
   };
 
   var ICONS = {
@@ -96,6 +107,12 @@
     ".jke-ft-col a.jke-ft-mail{white-space:nowrap;font-size:13px}" +
     ".jke-ft-bar{max-width:1120px;margin:0 auto;padding:16px 20px calc(18px + env(safe-area-inset-bottom,0px));border-top:1px solid #eef0f7;display:flex;justify-content:space-between;gap:8px 20px;flex-wrap:wrap;font-size:12px;color:#8b92a5}" +
     "@media (max-width:820px){.jke-ft-in{grid-template-columns:1fr 1fr;padding:28px 18px 20px}.jke-ft-brand,.jke-ft-col.wide{grid-column:1/-1}.jke-ft-bar{flex-direction:column;padding:14px 18px calc(16px + env(safe-area-inset-bottom,0px))}}" +
+    ".jke-rf{box-sizing:border-box;border:0;border-radius:14px;padding:22px 22px 18px;width:calc(100% - 32px);max-width:440px;color:#3b4459;font-family:'Google Sans Text','DM Sans',Arial,Helvetica,sans-serif;line-height:1.6;box-shadow:0 12px 40px rgba(8,16,43,.22)}" +
+    ".jke-rf::backdrop{background:rgba(8,16,43,.45)}" +
+    ".jke-rf h3{margin:0 0 10px;font-size:17px;font-weight:800;color:#0d2b52}" +
+    ".jke-rf p{margin:0 0 10px;font-size:14px}" +
+    ".jke-rf button{margin-top:6px;min-height:40px;padding:0 20px;border:0;border-radius:10px;background:#0d2b52;color:#fff;font:600 14px/1 inherit;font-family:inherit;cursor:pointer}" +
+    ".jke-rf button:hover{background:#08102b}" +
     "body:has(#test-pg.on) .jke-ft{display:none !important}";
 
   function link(l) {
@@ -103,6 +120,7 @@
     if (l.nav) a += ' data-jnav="' + esc(l.nav) + '"';
     if (l.mcq) a += ' data-jmcq="1"';
     if (l.install) a += ' data-jinstall="1"';
+    if (l.refund) a += ' data-jrefund="1"';
     if (l.ext) a += ' target="_blank" rel="noopener"';
     if (l.mail) a += ' class="jke-ft-mail"';
     return a + ">" + esc(l.t) + "</a>";
@@ -140,9 +158,34 @@
     );
   }
 
+  function openRefund() {
+    var d = document.getElementById("jke-refund");
+    if (!d) {
+      d = document.createElement("dialog");
+      d.id = "jke-refund";
+      d.className = "jke-rf";
+      d.setAttribute("aria-labelledby", "jke-refund-t");
+      d.innerHTML =
+        '<h3 id="jke-refund-t">' + esc(REFUND.title) + "</h3>" +
+        REFUND.paras.map(function (t) { return "<p>" + esc(t) + "</p>"; }).join("") +
+        '<button type="button">Close</button>';
+      d.addEventListener("click", function (ev) {
+        if (ev.target === d || (ev.target.tagName === "BUTTON" && d.close)) d.close();
+      });
+      document.body.appendChild(d);
+    }
+    if (typeof d.showModal === "function") d.showModal();
+    else d.setAttribute("open", "");
+  }
+
   function onClick(e) {
     var a = e.target.closest && e.target.closest(".jke-ft a");
     if (!a) return;
+    if (a.getAttribute("data-jrefund")) {
+      e.preventDefault();
+      openRefund();
+      return;
+    }
     if (a.getAttribute("data-jinstall")) {
       e.preventDefault();
       if (window.JKE_A2HS && typeof window.JKE_A2HS.open === "function") window.JKE_A2HS.open();
